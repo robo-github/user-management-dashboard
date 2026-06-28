@@ -4,11 +4,12 @@ import useUsers from "./hooks/useUsers";
 import DashboardToolbar from "./components/DashboardToolbar";
 import Pagination from "./components/Pagination";
 import UserForm from "./components/UserForm";
+import ConfirmDelete from "./components/ConfirmDelete";
 import { useState, useMemo } from "react";
 import { getPaginatedData } from "./utils/helpers";
 
 const App = () => {
-  const { users, loading, error, addUser, editUser } = useUsers();
+  const { users, loading, error, addUser, editUser, removeUser } = useUsers();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("");
@@ -17,9 +18,10 @@ const App = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
-  // Form State
+  // Form & Delete State
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
+  const [deletingUser, setDeletingUser] = useState(null);
 
   const processedUsers = useMemo(() => {
     let result = [...users];
@@ -75,6 +77,15 @@ const App = () => {
     setIsFormOpen(true);
   };
 
+  const handleDeleteClick = (user) => {
+    setDeletingUser(user);
+  };
+
+  const handleConfirmDelete = async (id) => {
+    await removeUser(id);
+    setDeletingUser(null);
+  };
+
   const handleFormSubmit = async (formData) => {
     if (editingUser) {
       await editUser(editingUser.id, formData);
@@ -116,7 +127,11 @@ const App = () => {
           filterDepartment={filterDepartment}
           onFilterChange={handleFilterChange}
         />
-        <UserTable users={paginatedUsers} onEditUser={handleEditClick} />
+        <UserTable 
+          users={paginatedUsers} 
+          onEditUser={handleEditClick} 
+          onDeleteUser={handleDeleteClick} 
+        />
         <Pagination
           currentPage={currentPage}
           totalItems={processedUsers.length}
@@ -134,6 +149,13 @@ const App = () => {
         onClose={() => setIsFormOpen(false)}
         onSubmit={handleFormSubmit}
         initialData={editingUser}
+      />
+
+      <ConfirmDelete
+        isOpen={!!deletingUser}
+        user={deletingUser}
+        onClose={() => setDeletingUser(null)}
+        onConfirm={handleConfirmDelete}
       />
     </main>
   );

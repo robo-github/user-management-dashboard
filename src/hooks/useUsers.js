@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getUsers, createUser, updateUser } from "../api/userService";
+import { getUsers, createUser, updateUser, deleteUser } from "../api/userService";
 import { departments } from "../utils/constants";
 
 const useUsers = () => {
@@ -74,12 +74,25 @@ const useUsers = () => {
     }
   };
 
+  const removeUser = async (id) => {
+    try {
+      if (id <= 10) {
+        await deleteUser(id);
+      }
+      setUsers((prevUsers) => prevUsers.filter((user) => user.id !== id));
+    } catch (err) {
+      console.error(err);
+      throw new Error("Failed to delete user.");
+    }
+  };
+
   return {
     users,
     loading,
     error,
     addUser,
     editUser,
+    removeUser,
   };
 };
 

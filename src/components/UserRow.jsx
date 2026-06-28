@@ -1,4 +1,4 @@
-const UserRow = ({ user, onEditUser }) => {
+const UserRow = ({ user, onEditUser, onDeleteUser }) => {
   return (
     <tr className="hover:bg-slate-50 transition-colors duration-150">
       <td className="px-6 py-4 text-sm text-slate-600">{user.id}</td>
@@ -18,7 +18,10 @@ const UserRow = ({ user, onEditUser }) => {
           >
             Edit
           </button>
-          <button className="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors focus:ring-2 focus:ring-red-100 outline-none shadow-sm">
+          <button 
+            onClick={() => onDeleteUser(user)}
+            className="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors focus:ring-2 focus:ring-red-100 outline-none shadow-sm"
+          >
             Delete
           </button>
         </div>
