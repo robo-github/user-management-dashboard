@@ -1,14 +1,19 @@
+import { useState } from "react";
 import SearchBar from "./SearchBar";
+import FilterPopup from "./FilterPopup";
 
 const DashboardToolbar = ({
   searchTerm,
   onSearch,
   sortBy,
   onSortChange,
-  onOpenFilter,
+  filterDepartment,
+  onFilterChange,
 }) => {
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+
   return (
-    <section className="mb-6 rounded-xl bg-white p-5 shadow-md">
+    <section className="mb-6 rounded-xl bg-white p-5 shadow-sm border border-slate-200">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <SearchBar
           searchTerm={searchTerm}
@@ -17,12 +22,22 @@ const DashboardToolbar = ({
           onSortChange={onSortChange}
         />
 
-        <button
-          onClick={onOpenFilter}
-          className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-medium text-slate-700 transition hover:bg-slate-100"
-        >
-          Filter
-        </button>
+        <div className="relative">
+          <button
+            onClick={() => setIsFilterOpen(!isFilterOpen)}
+            className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-medium text-slate-700 transition hover:bg-slate-50 focus:ring-2 focus:ring-blue-100 outline-none"
+          >
+            Filter {filterDepartment && <span className="ml-2 inline-flex h-2 w-2 rounded-full bg-blue-600"></span>}
+          </button>
+
+          {isFilterOpen && (
+            <FilterPopup
+              filterDepartment={filterDepartment}
+              onFilterChange={onFilterChange}
+              onClose={() => setIsFilterOpen(false)}
+            />
+          )}
+        </div>
       </div>
     </section>
   );

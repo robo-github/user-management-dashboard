@@ -2,14 +2,44 @@ import Header from "./components/Header";
 import UserTable from "./components/UserTable";
 import useUsers from "./hooks/useUsers";
 import DashboardToolbar from "./components/DashboardToolbar";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 const App = () => {
   const { users, loading, error } = useUsers();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("");
-  // const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [filterDepartment, setFilterDepartment] = useState("");
+
+  const processedUsers = useMemo(() => {
+    let result = [...users];
+
+    if (searchTerm) {
+      const lower = searchTerm.toLowerCase();
+      result = result.filter(
+        (user) =>
+          user.firstName.toLowerCase().includes(lower) ||
+          user.lastName.toLowerCase().includes(lower) ||
+          user.email.toLowerCase().includes(lower)
+      );
+    }
+
+    if (filterDepartment) {
+      result = result.filter((user) => user.department === filterDepartment);
+    }
+
+    if (sortBy) {
+      result.sort((a, b) => {
+        const valA = a[sortBy]?.toLowerCase() || "";
+        const valB = b[sortBy]?.toLowerCase() || "";
+        if (valA < valB) return -1;
+        if (valA > valB) return 1;
+        return 0;
+      });
+    }
+
+    return result;
+  }, [users, searchTerm, filterDepartment, sortBy]);
 
   if (loading) {
     return (
@@ -41,9 +71,10 @@ const App = () => {
           onSearch={setSearchTerm}
           sortBy={sortBy}
           onSortChange={setSortBy}
-        // onOpenFilter={() => setIsFilterOpen(true)}
+          filterDepartment={filterDepartment}
+          onFilterChange={setFilterDepartment}
         />
-        <UserTable users={users} />
+        <UserTable users={processedUsers} />
       </div>
     </main>
   );
