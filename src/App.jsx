@@ -94,6 +94,13 @@ const App = () => {
     }
   };
 
+  const handleClearAll = () => {
+    setSearchTerm("");
+    setSortBy("");
+    setFilterDepartment("");
+    setCurrentPage(1);
+  };
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50">
@@ -126,11 +133,7 @@ const App = () => {
           onSortChange={setSortBy}
           filterDepartment={filterDepartment}
           onFilterChange={handleFilterChange}
-        />
-        <UserTable 
-          users={paginatedUsers} 
-          onEditUser={handleEditClick} 
-          onDeleteUser={handleDeleteClick} 
+          onClearAll={handleClearAll}
         />
         <Pagination
           currentPage={currentPage}
@@ -141,6 +144,11 @@ const App = () => {
             setRowsPerPage(rows);
             setCurrentPage(1);
           }}
+        />
+        <UserTable 
+          users={paginatedUsers} 
+          onEditUser={handleEditClick} 
+          onDeleteUser={handleDeleteClick} 
         />
       </div>
 

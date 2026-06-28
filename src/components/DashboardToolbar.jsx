@@ -9,6 +9,7 @@ const DashboardToolbar = ({
   onSortChange,
   filterDepartment,
   onFilterChange,
+  onClearAll,
 }) => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
@@ -20,6 +21,8 @@ const DashboardToolbar = ({
           onSearch={onSearch}
           sortBy={sortBy}
           onSortChange={onSortChange}
+          onClearAll={onClearAll}
+          hasFiltersActive={!!(searchTerm || sortBy || filterDepartment)}
         />
 
         <div className="relative">
