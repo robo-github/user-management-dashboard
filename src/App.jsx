@@ -2,7 +2,9 @@ import Header from "./components/Header";
 import UserTable from "./components/UserTable";
 import useUsers from "./hooks/useUsers";
 import DashboardToolbar from "./components/DashboardToolbar";
+import Pagination from "./components/Pagination";
 import { useState, useMemo } from "react";
+import { getPaginatedData } from "./utils/helpers";
 
 const App = () => {
   const { users, loading, error } = useUsers();
@@ -10,6 +12,9 @@ const App = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("");
   const [filterDepartment, setFilterDepartment] = useState("");
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
 
   const processedUsers = useMemo(() => {
     let result = [...users];
@@ -41,6 +46,20 @@ const App = () => {
     return result;
   }, [users, searchTerm, filterDepartment, sortBy]);
 
+  const paginatedUsers = useMemo(() => {
+    return getPaginatedData(processedUsers, currentPage, rowsPerPage);
+  }, [processedUsers, currentPage, rowsPerPage]);
+
+  const handleSearchChange = (term) => {
+    setSearchTerm(term);
+    setCurrentPage(1); // Reset to first page when searching
+  };
+
+  const handleFilterChange = (dept) => {
+    setFilterDepartment(dept);
+    setCurrentPage(1); // Reset to first page when filtering
+  };
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50">
@@ -68,13 +87,23 @@ const App = () => {
         <Header />
         <DashboardToolbar
           searchTerm={searchTerm}
-          onSearch={setSearchTerm}
+          onSearch={handleSearchChange}
           sortBy={sortBy}
           onSortChange={setSortBy}
           filterDepartment={filterDepartment}
-          onFilterChange={setFilterDepartment}
+          onFilterChange={handleFilterChange}
         />
-        <UserTable users={processedUsers} />
+        <UserTable users={paginatedUsers} />
+        <Pagination
+          currentPage={currentPage}
+          totalItems={processedUsers.length}
+          rowsPerPage={rowsPerPage}
+          onPageChange={setCurrentPage}
+          onRowsPerPageChange={(rows) => {
+            setRowsPerPage(rows);
+            setCurrentPage(1);
+          }}
+        />
       </div>
     </main>
   );
