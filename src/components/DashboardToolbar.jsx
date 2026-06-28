@@ -25,10 +25,10 @@ const DashboardToolbar = ({
           hasFiltersActive={!!(searchTerm || sortBy || filterDepartment)}
         />
 
-        <div className="relative">
+        <div className="relative w-full lg:w-auto">
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-medium text-slate-700 transition hover:bg-slate-50 focus:ring-2 focus:ring-blue-100 outline-none"
+            className="w-full lg:w-auto rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-medium text-slate-700 transition hover:bg-slate-50 focus:ring-2 focus:ring-blue-100 outline-none flex items-center justify-center"
           >
             Filter {filterDepartment && <span className="ml-2 inline-flex h-2 w-2 rounded-full bg-blue-600"></span>}
           </button>

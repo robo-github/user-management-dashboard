@@ -18,7 +18,7 @@ const Header = ({ onAddUser }) => {
       </div>
       <button 
         onClick={onAddUser}
-        className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 transition-all outline-none shrink-0"
+        className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 transition-all outline-none shrink-0"
       >
         <FaPlus /> Add User
       </button>
