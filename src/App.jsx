@@ -3,11 +3,12 @@ import UserTable from "./components/UserTable";
 import useUsers from "./hooks/useUsers";
 import DashboardToolbar from "./components/DashboardToolbar";
 import Pagination from "./components/Pagination";
+import UserForm from "./components/UserForm";
 import { useState, useMemo } from "react";
 import { getPaginatedData } from "./utils/helpers";
 
 const App = () => {
-  const { users, loading, error } = useUsers();
+  const { users, loading, error, addUser, editUser } = useUsers();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("");
@@ -15,6 +16,10 @@ const App = () => {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+
+  // Form State
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingUser, setEditingUser] = useState(null);
 
   const processedUsers = useMemo(() => {
     let result = [...users];
@@ -52,12 +57,30 @@ const App = () => {
 
   const handleSearchChange = (term) => {
     setSearchTerm(term);
-    setCurrentPage(1); // Reset to first page when searching
+    setCurrentPage(1);
   };
 
   const handleFilterChange = (dept) => {
     setFilterDepartment(dept);
-    setCurrentPage(1); // Reset to first page when filtering
+    setCurrentPage(1);
+  };
+
+  const handleAddClick = () => {
+    setEditingUser(null);
+    setIsFormOpen(true);
+  };
+
+  const handleEditClick = (user) => {
+    setEditingUser(user);
+    setIsFormOpen(true);
+  };
+
+  const handleFormSubmit = async (formData) => {
+    if (editingUser) {
+      await editUser(editingUser.id, formData);
+    } else {
+      await addUser(formData);
+    }
   };
 
   if (loading) {
@@ -84,7 +107,7 @@ const App = () => {
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <Header />
+        <Header onAddUser={handleAddClick} />
         <DashboardToolbar
           searchTerm={searchTerm}
           onSearch={handleSearchChange}
@@ -93,7 +116,7 @@ const App = () => {
           filterDepartment={filterDepartment}
           onFilterChange={handleFilterChange}
         />
-        <UserTable users={paginatedUsers} />
+        <UserTable users={paginatedUsers} onEditUser={handleEditClick} />
         <Pagination
           currentPage={currentPage}
           totalItems={processedUsers.length}
@@ -105,6 +128,13 @@ const App = () => {
           }}
         />
       </div>
+
+      <UserForm
+        isOpen={isFormOpen}
+        onClose={() => setIsFormOpen(false)}
+        onSubmit={handleFormSubmit}
+        initialData={editingUser}
+      />
     </main>
   );
 };

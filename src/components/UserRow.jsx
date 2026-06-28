@@ -1,4 +1,4 @@
-const UserRow = ({ user }) => {
+const UserRow = ({ user, onEditUser }) => {
   return (
     <tr className="hover:bg-slate-50 transition-colors duration-150">
       <td className="px-6 py-4 text-sm text-slate-600">{user.id}</td>
@@ -12,7 +12,10 @@ const UserRow = ({ user }) => {
       </td>
       <td className="px-6 py-4">
         <div className="flex justify-center gap-3">
-          <button className="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-colors focus:ring-2 focus:ring-blue-100 outline-none shadow-sm">
+          <button 
+            onClick={() => onEditUser(user)}
+            className="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-colors focus:ring-2 focus:ring-blue-100 outline-none shadow-sm"
+          >
             Edit
           </button>
           <button className="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors focus:ring-2 focus:ring-red-100 outline-none shadow-sm">

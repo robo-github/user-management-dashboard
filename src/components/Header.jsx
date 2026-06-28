@@ -1,6 +1,6 @@
 import { FaUserFriends, FaPlus } from "react-icons/fa";
 
-const Header = () => {
+const Header = ({ onAddUser }) => {
   return (
     <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
@@ -16,7 +16,10 @@ const Header = () => {
           Manage your organization's users efficiently with real-time search, filters, and complete CRUD operations.
         </p>
       </div>
-      <button className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 transition-all outline-none shrink-0">
+      <button 
+        onClick={onAddUser}
+        className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 transition-all outline-none shrink-0"
+      >
         <FaPlus /> Add User
       </button>
     </header>

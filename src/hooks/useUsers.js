@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getUsers } from "../api/userService";
+import { getUsers, createUser, updateUser } from "../api/userService";
 import { departments } from "../utils/constants";
 
 const useUsers = () => {
@@ -39,10 +39,47 @@ const useUsers = () => {
     loadUsers();
   }, []);
 
+  const addUser = async (newUser) => {
+    try {
+      await createUser(newUser);
+      
+      setUsers((prevUsers) => {
+        // Calculate the next ID sequentially (11, 12, etc.)
+        const maxId = prevUsers.length > 0 
+          ? Math.max(...prevUsers.map((u) => u.id)) 
+          : 0;
+        
+        const userWithSequentialId = { ...newUser, id: maxId + 1 };
+        
+        // Add new user to the bottom of the list
+        return [...prevUsers, userWithSequentialId];
+      });
+    } catch (err) {
+      console.error(err);
+      throw new Error("Failed to add user.");
+    }
+  };
+
+  const editUser = async (id, updatedUser) => {
+    try {
+      if (id <= 10) {
+        await updateUser(id, updatedUser);
+      }
+      setUsers((prevUsers) =>
+        prevUsers.map((user) => (user.id === id ? { ...updatedUser, id } : user))
+      );
+    } catch (err) {
+      console.error(err);
+      throw new Error("Failed to update user.");
+    }
+  };
+
   return {
     users,
     loading,
     error,
+    addUser,
+    editUser,
   };
 };
 

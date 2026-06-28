@@ -1,6 +1,6 @@
 import UserRow from "./UserRow";
 
-const UserTable = ({ users }) => {
+const UserTable = ({ users, onEditUser }) => {
   return (
     <div className="overflow-x-auto rounded-xl bg-white shadow-sm border border-slate-200">
       <table className="min-w-full divide-y divide-slate-200">
@@ -28,7 +28,7 @@ const UserTable = ({ users }) => {
         </thead>
         <tbody className="divide-y divide-slate-100 bg-white">
           {users.length > 0 ? (
-            users.map((user) => <UserRow key={user.id} user={user} />)
+            users.map((user) => <UserRow key={user.id} user={user} onEditUser={onEditUser} />)
           ) : (
             <tr>
               <td colSpan="6" className="py-12 text-center text-slate-500 text-sm">
