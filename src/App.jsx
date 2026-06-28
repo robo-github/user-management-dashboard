@@ -5,6 +5,7 @@ import DashboardToolbar from "./components/DashboardToolbar";
 import Pagination from "./components/Pagination";
 import UserForm from "./components/UserForm";
 import ConfirmDelete from "./components/ConfirmDelete";
+import Toast from "./components/Toast";
 import { useState, useMemo } from "react";
 import { getPaginatedData } from "./utils/helpers";
 
@@ -22,6 +23,13 @@ const App = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
   const [deletingUser, setDeletingUser] = useState(null);
+  
+  // Toast State
+  const [toast, setToast] = useState(null);
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+  };
 
   const processedUsers = useMemo(() => {
     let result = [...users];
@@ -67,6 +75,13 @@ const App = () => {
     setCurrentPage(1);
   };
 
+  const handleClearAll = () => {
+    setSearchTerm("");
+    setSortBy("");
+    setFilterDepartment("");
+    setCurrentPage(1);
+  };
+
   const handleAddClick = () => {
     setEditingUser(null);
     setIsFormOpen(true);
@@ -82,23 +97,28 @@ const App = () => {
   };
 
   const handleConfirmDelete = async (id) => {
-    await removeUser(id);
-    setDeletingUser(null);
-  };
-
-  const handleFormSubmit = async (formData) => {
-    if (editingUser) {
-      await editUser(editingUser.id, formData);
-    } else {
-      await addUser(formData);
+    try {
+      await removeUser(id);
+      setDeletingUser(null);
+      showToast("User successfully deleted.");
+    } catch (err) {
+      showToast("Failed to delete user.", "error");
     }
   };
 
-  const handleClearAll = () => {
-    setSearchTerm("");
-    setSortBy("");
-    setFilterDepartment("");
-    setCurrentPage(1);
+  const handleFormSubmit = async (formData) => {
+    try {
+      if (editingUser) {
+        await editUser(editingUser.id, formData);
+        showToast("User successfully updated.");
+      } else {
+        await addUser(formData);
+        showToast("New user successfully added.");
+      }
+    } catch (err) {
+      showToast("Operation failed.", "error");
+      throw err; // re-throw to be caught by UserForm for inline error
+    }
   };
 
   if (loading) {
@@ -164,6 +184,12 @@ const App = () => {
         user={deletingUser}
         onClose={() => setDeletingUser(null)}
         onConfirm={handleConfirmDelete}
+      />
+
+      <Toast 
+        message={toast?.message} 
+        type={toast?.type} 
+        onClose={() => setToast(null)} 
       />
     </main>
   );
