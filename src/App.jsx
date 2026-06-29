@@ -37,11 +37,16 @@ const App = () => {
   const [editingUser, setEditingUser] = useState(null);
   const [deletingUser, setDeletingUser] = useState(null);
   
-  // Toast State
-  const [toast, setToast] = useState(null);
+  // Toast State (Array to support stacked notifications)
+  const [toasts, setToasts] = useState([]);
 
   const showToast = (message, type = "success") => {
-    setToast({ message, type });
+    const id = Date.now() + Math.random();
+    setToasts((prev) => [...prev, { id, message, type }]);
+  };
+
+  const removeToast = (id) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
   };
 
   const processedUsers = useMemo(() => {
@@ -212,11 +217,7 @@ const App = () => {
         onConfirm={handleConfirmDelete}
       />
 
-      <Toast 
-        message={toast?.message} 
-        type={toast?.type} 
-        onClose={() => setToast(null)} 
-      />
+      <Toast toasts={toasts} onClose={removeToast} />
     </main>
   );
 };
