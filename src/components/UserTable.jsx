@@ -1,8 +1,10 @@
 import UserRow from "./UserRow";
 
+// This is a clean wrapper for our HTML table. It maps over the 'users' array 
+// and spits out a <UserRow /> component for every single user on the current page.
 const UserTable = ({ users, onEditUser, onDeleteUser }) => {
   return (
-    <div className="overflow-x-auto rounded-xl bg-white shadow-sm border border-slate-200">
+    <div className="overflow-x-auto rounded-md bg-white shadow-sm border border-slate-200">
       <table className="min-w-full divide-y divide-slate-200">
         <thead className="bg-slate-50">
           <tr>

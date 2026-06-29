@@ -1,5 +1,7 @@
 import { ROWS_PER_PAGE_OPTIONS } from "../utils/constants";
 
+// This component handles our page navigation math. It calculates how many total pages we have 
+// based on our data size, and figures out when to disable the 'Prev' and 'Next' buttons.
 const Pagination = ({
   currentPage,
   totalItems,
@@ -12,7 +14,7 @@ const Pagination = ({
   if (totalItems === 0) return null;
 
   return (
-    <div className="mb-4 flex flex-col items-center justify-between gap-2 rounded-xl bg-white px-4 py-2 shadow-sm border border-slate-200 sm:flex-row">
+    <div className="mb-4 flex flex-col items-center justify-between gap-2 rounded-md bg-white px-4 py-2 shadow-sm border border-slate-200 sm:flex-row">
       <div className="flex items-center gap-2 text-xs text-slate-600">
         <span>Rows per page:</span>
         <select

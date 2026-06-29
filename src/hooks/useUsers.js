@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { getUsers, createUser, updateUser, deleteUser } from "../api/userService";
 import { departments } from "../utils/constants";
 
+// This custom hook is the brain of our data operations. It abstracts away all the API calls 
+// so our UI components don't have to worry about axios or endpoints. 
+// They just call these clean functions and get the data back.
 const useUsers = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -39,6 +42,9 @@ const useUsers = () => {
     loadUsers();
   }, []);
 
+  // Since JSONPlaceholder is a fake API, it doesn't actually save our new users to its database.
+  // To make the app feel real, we have to fake the save locally. We find the highest ID in our 
+  // current list, add 1 to it, and push the new user into our local React state so the UI updates instantly.
   const addUser = async (newUser) => {
     try {
       await createUser(newUser);

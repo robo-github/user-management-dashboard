@@ -1,5 +1,8 @@
 import api from "./axios";
 
+// These functions isolate our HTTP requests into one place. 
+// If our backend URL ever changes, or we swap to a completely different database, 
+// we only have to update the code right here instead of digging through React components.
 export const getUsers = async () => {
   const response = await api.get("/users");
   return response.data;

@@ -1,5 +1,7 @@
 import { FiSearch, FiX } from "react-icons/fi";
 
+// This component provides the text input for global searching and the dropdown for sorting.
+// It also has a neat 'Clear' button (the 'X') that only shows up if the user has actually searched or filtered something.
 const SearchBar = ({ searchTerm, onSearch, sortBy, onSortChange, onClearAll, hasFiltersActive }) => {
   return (
     <div className="flex w-full flex-col gap-4 md:flex-row md:items-center">
@@ -10,7 +12,7 @@ const SearchBar = ({ searchTerm, onSearch, sortBy, onSortChange, onClearAll, has
           placeholder="Search by name or email..."
           value={searchTerm}
           onChange={(e) => onSearch(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 py-2.5 pr-10 pl-10 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+          className="w-full rounded-md border border-slate-300 py-2.5 pr-10 pl-10 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
         />
         {hasFiltersActive && (
           <button
@@ -26,7 +28,7 @@ const SearchBar = ({ searchTerm, onSearch, sortBy, onSortChange, onClearAll, has
       <select
         value={sortBy}
         onChange={(e) => onSortChange(e.target.value)}
-        className="rounded-lg border border-slate-300 px-4 py-2.5 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200 bg-white"
+        className="rounded-md border border-slate-300 px-4 py-2.5 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200 bg-white"
       >
         <option value="">Sort By</option>
         <option value="firstName-asc">First Name (A-Z)</option>

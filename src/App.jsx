@@ -11,8 +11,13 @@ import { useState, useMemo } from "react";
 import { getPaginatedData } from "./utils/helpers";
 
 const App = () => {
+  // Bring in the users list and our CRUD (Create, Read, Update, Delete) operations from our custom hook. 
+  // This keeps our App component clean by moving all the messy API logic somewhere else.
   const { users, loading, error, addUser, editUser, removeUser } = useUsers();
 
+  // --- STATE MANAGEMENT ---
+  // We use these state variables to track what the user is currently searching for, 
+  // how they want to sort the table, and any advanced filter parameters they've applied in the popup.
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("");
   const [filterParams, setFilterParams] = useState({
@@ -25,7 +30,9 @@ const App = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
-  // Form & Delete State
+  // Modals need to know when to show up and what data to display.
+  // 'editingUser' holds the data of the person we clicked "Edit" on, so the form can pre-fill.
+  // 'deletingUser' triggers the safety confirmation popup.
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingUser, setEditingUser] = useState(null);
   const [deletingUser, setDeletingUser] = useState(null);
@@ -84,6 +91,10 @@ const App = () => {
     return getPaginatedData(processedUsers, currentPage, rowsPerPage);
   }, [processedUsers, currentPage, rowsPerPage]);
 
+  // --- HANDLERS ---
+  // Whenever the user types a new search term or changes a filter, we must bump them back 
+  // to page 1. Otherwise, they might be on page 5, search for "John", and see a blank page 
+  // because John is actually on page 1 of the new results!
   const handleSearchChange = (term) => {
     setSearchTerm(term);
     setCurrentPage(1);
@@ -125,6 +136,9 @@ const App = () => {
     }
   };
 
+  // This is the main funnel for saving data from our form.
+  // It smartly decides whether we are creating a brand new user or updating an existing one 
+  // based on whether the 'editingUser' state is currently filled with data.
   const handleFormSubmit = async (formData) => {
     try {
       if (editingUser) {

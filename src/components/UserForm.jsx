@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { departments } from "../utils/constants";
 import { validateForm } from "../utils/validators";
 
+// This component acts as a dual-purpose modal. It is smart enough to know if it's being used 
+// to 'Add' a new user or 'Edit' an existing one, simply by checking if 'initialData' was passed to it.
 const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
   const [formData, setFormData] = useState({
     firstName: "",
@@ -17,6 +19,8 @@ const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
 
   const isEditing = !!initialData;
 
+  // When the modal opens, we check if we were passed 'initialData' (meaning we clicked "Edit" on a user).
+  // If we have it, we pre-fill the form with their data. If not, we reset everything to blank for a new user.
   useEffect(() => {
     if (isOpen) {
       if (initialData) {
@@ -44,6 +48,9 @@ const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
     }
   };
 
+  // This intercepts the form submission before it goes anywhere.
+  // We run our validation checks first (like making sure the email has an @ symbol), 
+  // and if everything is perfectly valid, we pass the data up to App.jsx to save it.
   const handleSubmit = async (e) => {
     e.preventDefault();
     setApiError("");
@@ -69,7 +76,7 @@ const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl bg-white shadow-xl">
+      <div className="w-full max-w-md rounded-lg bg-white shadow-xl">
         <div className="flex items-center justify-between border-b border-slate-100 p-6">
           <h2 className="text-xl font-bold text-slate-800">
             {isEditing ? "Edit User" : "Add New User"}
@@ -86,7 +93,7 @@ const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
 
         <form onSubmit={handleSubmit} className="p-6">
           {apiError && (
-            <div className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-600 border border-red-200">
+            <div className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-600 border border-red-200">
               {apiError}
             </div>
           )}
@@ -100,7 +107,7 @@ const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
-                  className={`w-full rounded-lg border px-3 py-2 outline-none transition focus:ring-2 ${
+                  className={`w-full rounded-md border px-3 py-2 outline-none transition focus:ring-2 ${
                     errors.firstName
                       ? "border-red-300 focus:border-red-500 focus:ring-red-200"
                       : "border-slate-300 focus:border-blue-500 focus:ring-blue-200"
@@ -117,7 +124,7 @@ const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleChange}
-                  className={`w-full rounded-lg border px-3 py-2 outline-none transition focus:ring-2 ${
+                  className={`w-full rounded-md border px-3 py-2 outline-none transition focus:ring-2 ${
                     errors.lastName
                       ? "border-red-300 focus:border-red-500 focus:ring-red-200"
                       : "border-slate-300 focus:border-blue-500 focus:ring-blue-200"
@@ -135,7 +142,7 @@ const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className={`w-full rounded-lg border px-3 py-2 outline-none transition focus:ring-2 ${
+                className={`w-full rounded-md border px-3 py-2 outline-none transition focus:ring-2 ${
                   errors.email
                     ? "border-red-300 focus:border-red-500 focus:ring-red-200"
                     : "border-slate-300 focus:border-blue-500 focus:ring-blue-200"
@@ -151,7 +158,7 @@ const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
                 name="department"
                 value={formData.department}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                className="w-full rounded-md border border-slate-300 px-3 py-2 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               >
                 {departments.map((dept) => (
                   <option key={dept} value={dept}>
@@ -167,14 +174,14 @@ const UserForm = ({ isOpen, onClose, onSubmit, initialData }) => {
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition disabled:opacity-50"
+              className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition disabled:opacity-50 flex items-center justify-center min-w-[100px]"
+              className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition disabled:opacity-50 flex items-center justify-center min-w-[100px]"
             >
               {isSubmitting ? (
                 <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"></div>

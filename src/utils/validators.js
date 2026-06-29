@@ -1,3 +1,6 @@
+// This function checks our form inputs before we send them to the server.
+// If it finds any problems (like an empty name or a bad email), it spits back 
+// an object full of error messages so our UI can highlight the red boxes.
 export const validateForm = (formData) => {
   const errors = {};
   if (!formData.firstName.trim()) {
