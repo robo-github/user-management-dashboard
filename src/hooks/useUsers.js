@@ -56,7 +56,7 @@ const useUsers = () => {
       });
     } catch (err) {
       console.error(err);
-      throw new Error("Failed to add user.");
+      throw new Error("Failed to add user.", { cause: err });
     }
   };
 
@@ -70,7 +70,7 @@ const useUsers = () => {
       );
     } catch (err) {
       console.error(err);
-      throw new Error("Failed to update user.");
+      throw new Error("Failed to update user.", { cause: err });
     }
   };
 
@@ -82,7 +82,7 @@ const useUsers = () => {
       setUsers((prevUsers) => prevUsers.filter((user) => user.id !== id));
     } catch (err) {
       console.error(err);
-      throw new Error("Failed to delete user.");
+      throw new Error("Failed to delete user.", { cause: err });
     }
   };
 

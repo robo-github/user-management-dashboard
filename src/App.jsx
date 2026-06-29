@@ -101,7 +101,7 @@ const App = () => {
       await removeUser(id);
       setDeletingUser(null);
       showToast("User successfully deleted.");
-    } catch (err) {
+    } catch {
       showToast("Failed to delete user.", "error");
     }
   };
