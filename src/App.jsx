@@ -6,6 +6,7 @@ import Pagination from "./components/Pagination";
 import UserForm from "./components/UserForm";
 import ConfirmDelete from "./components/ConfirmDelete";
 import Toast from "./components/Toast";
+import Loading from "./components/Loading";
 import { useState, useMemo } from "react";
 import { getPaginatedData } from "./utils/helpers";
 
@@ -14,7 +15,12 @@ const App = () => {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("");
-  const [filterDepartment, setFilterDepartment] = useState("");
+  const [filterParams, setFilterParams] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    department: "",
+  });
 
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -44,22 +50,35 @@ const App = () => {
       );
     }
 
-    if (filterDepartment) {
-      result = result.filter((user) => user.department === filterDepartment);
+    if (filterParams.firstName) {
+      const lower = filterParams.firstName.toLowerCase();
+      result = result.filter((user) => user.firstName.toLowerCase().includes(lower));
+    }
+    if (filterParams.lastName) {
+      const lower = filterParams.lastName.toLowerCase();
+      result = result.filter((user) => user.lastName.toLowerCase().includes(lower));
+    }
+    if (filterParams.email) {
+      const lower = filterParams.email.toLowerCase();
+      result = result.filter((user) => user.email.toLowerCase().includes(lower));
+    }
+    if (filterParams.department) {
+      result = result.filter((user) => user.department === filterParams.department);
     }
 
     if (sortBy) {
+      const [field, order] = sortBy.split("-");
       result.sort((a, b) => {
-        const valA = a[sortBy]?.toLowerCase() || "";
-        const valB = b[sortBy]?.toLowerCase() || "";
-        if (valA < valB) return -1;
-        if (valA > valB) return 1;
+        const valA = a[field]?.toLowerCase() || "";
+        const valB = b[field]?.toLowerCase() || "";
+        if (valA < valB) return order === "asc" ? -1 : 1;
+        if (valA > valB) return order === "asc" ? 1 : -1;
         return 0;
       });
     }
 
     return result;
-  }, [users, searchTerm, filterDepartment, sortBy]);
+  }, [users, searchTerm, filterParams, sortBy]);
 
   const paginatedUsers = useMemo(() => {
     return getPaginatedData(processedUsers, currentPage, rowsPerPage);
@@ -70,15 +89,15 @@ const App = () => {
     setCurrentPage(1);
   };
 
-  const handleFilterChange = (dept) => {
-    setFilterDepartment(dept);
+  const handleFilterChange = (params) => {
+    setFilterParams(params);
     setCurrentPage(1);
   };
 
   const handleClearAll = () => {
     setSearchTerm("");
     setSortBy("");
-    setFilterDepartment("");
+    setFilterParams({ firstName: "", lastName: "", email: "", department: "" });
     setCurrentPage(1);
   };
 
@@ -122,14 +141,7 @@ const App = () => {
   };
 
   if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
-        <div className="flex flex-col items-center gap-4">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent"></div>
-          <h1 className="text-lg font-medium text-slate-600">Loading data...</h1>
-        </div>
-      </div>
-    );
+    return <Loading />;
   }
 
   if (error) {
@@ -151,7 +163,7 @@ const App = () => {
           onSearch={handleSearchChange}
           sortBy={sortBy}
           onSortChange={setSortBy}
-          filterDepartment={filterDepartment}
+          filterParams={filterParams}
           onFilterChange={handleFilterChange}
           onClearAll={handleClearAll}
         />

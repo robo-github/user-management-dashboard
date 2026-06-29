@@ -29,10 +29,14 @@ const SearchBar = ({ searchTerm, onSearch, sortBy, onSortChange, onClearAll, has
         className="rounded-lg border border-slate-300 px-4 py-2.5 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200 bg-white"
       >
         <option value="">Sort By</option>
-        <option value="firstName">First Name</option>
-        <option value="lastName">Last Name</option>
-        <option value="email">Email</option>
-        <option value="department">Department</option>
+        <option value="firstName-asc">First Name (A-Z)</option>
+        <option value="firstName-desc">First Name (Z-A)</option>
+        <option value="lastName-asc">Last Name (A-Z)</option>
+        <option value="lastName-desc">Last Name (Z-A)</option>
+        <option value="email-asc">Email (A-Z)</option>
+        <option value="email-desc">Email (Z-A)</option>
+        <option value="department-asc">Department (A-Z)</option>
+        <option value="department-desc">Department (Z-A)</option>
       </select>
     </div>
   );
